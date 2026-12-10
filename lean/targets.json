@@ -24,6 +24,30 @@
           "value": "如果两条下界统一可比，只需比较两个设计，就能选出一条对所有状态都至少同样紧的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two, alpha equal to beta, equal bounds and identical designs are admitted. The identical-design comparison follows from reflexivity. Strict positivity excludes beta equal to zero and excludes empty effect families through the tensor identity.",
+        "correspondence": {
+          "conclusion": "For each admissible pair, there is a single weak ordering between the two bounds that holds for every bipartite density state. Lean places the disjunction outside the universal state quantifier.",
+          "correspondence": "The two branches reproduce the comparison setting of Section IV. The formula is the conical-design two-constant bound located by the archive in Siudzińska’s Theorem 6 with S equal to beta and C_max equal to alpha plus beta.",
+          "definitions": "The frozen manuscript defines the finite positive semidefinite tensor design, swap, density operator, same-design correlation matrix, trace norm and untruncated scalar bound used in Target.lean.",
+          "hypotheses": "The two designs share the integer local dimension at least two. Each may have its own finite number of effects and its own real coefficients alpha at least beta and beta strictly positive.",
+          "reviewer": "site-review-cM4sDPrAq1WB4mHZs0me6P4QbIWhxTZhx43maifzh7o",
+          "scope": "The comparison concerns untruncated same-design bounds on equal local dimensions. Theorem 2 of the source compares a specified symmetric-measurement bound with realignment. The later TrureTuring theorem proves the pairwise comparison asked here.",
+          "source_statement": "Wang et al., arXiv:2606.31010v2, Section IV, p. 8, after Theorem 2, state: “Conjecture. The lower bounds of concurrence induced by arbitrary two distinct conical 2-designs are comparable.” Section VI, p. 9, first paragraph, restates the conjecture."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the mathematical objects locally. The proposed Solution.lean separately imports the fixed TrureTuring result. The source credit distinguishes the origin of the conjecture, the bound formula and the proof.",
+        "domains": "Lean uses Fin d for each local factor, independent Fin m and Fin n for the two sets of labels, and the positive trace-one subtype of complex matrices indexed by Fin d times Fin d for states.",
+        "evidence": {
+          "audit_sha256": "7fdfc26fef9f04ca67ae3a12319056ea3030f2b5af12212c262c9ddfd44dfcf1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "37d1342a0fbe53258a2a876f8ad30bfb8554b6b263c948906dc37696635131bc"
+        },
+        "nonvacuity": "The normalized identity is a density state for each allowed dimension. The source identifies informationally complete symmetric measurements including GSIC POVMs as conical designs and gives constructions from Hermitian operator bases.",
+        "preparer": "site-publication-2bf3a2a1804391fd2d74d629dd040f071f657c26",
+        "reviewer": "site-review-cM4sDPrAq1WB4mHZs0me6P4QbIWhxTZhx43maifzh7o",
+        "source_sha256": "1d4d0539685a1d489b659cd3ec70b290834b3003ab057ff2e0b5e3b286f8fa0c",
+        "target_digest": "7746d12ad9d72bd0ecba22dd6baaa4ca68e548a35b65f35a95976ca8dd608044"
+      },
       "source": {
         "authors": [
           "Hao-Fan Wang",
@@ -37,7 +61,7 @@
         "revision": "2bf3a2a1804391fd2d74d629dd040f071f657c26",
         "sha256": "1d4d0539685a1d489b659cd3ec70b290834b3003ab057ff2e0b5e3b286f8fa0c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7746d12ad9d72bd0ecba22dd6baaa4ca68e548a35b65f35a95976ca8dd608044"
     }
   }
