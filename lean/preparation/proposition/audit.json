@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. The natural number parameters allow empty index sets syntactically, which cannot carry the design tensor identity with positive beta.",
+      "clause": "dimension-and-design-pair",
+      "conclusion": "The resulting comparison concerns a pair of bounds on the same bipartite state space, with no requirement that the numbers of operators agree.",
+      "definitions": "Both families live on the same complex space of dimension d, and Fin m and Fin n enumerate the two finite families independently.",
+      "dependencies": "The type of a design is defined in Target.lean. Its shared dimension is also used in the tensor factors of the density-state subtype.",
+      "hypotheses": "The local dimension is an integer at least two, and both families must satisfy the full design condition in the next clause.",
+      "nonvacuity": "The source cites GSIC POVMs and informationally complete symmetric measurements as examples of conical designs, and describes Hermitian-basis constructions in Section II.",
+      "quantifiers": "The target universally binds the local dimension and the sizes of the two design families before binding the designs themselves.",
+      "scope_and_credit": "The paper motivates the equal-factor setting with Theorem 2 on H tensor H. Section III treats an extended matrix in a broader setting with its own hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes alpha equal to beta and excludes beta equal to zero. In dimension at least two the identity and swap are linearly independent.",
+      "clause": "conical-design-identity",
+      "conclusion": "The effect family satisfies exactly the displayed tensor identity with its own coefficients, which also enter that design’s scalar bound.",
+      "definitions": "The summands are self-Kronecker products. The right-hand side uses the bipartite identity and the permutation matrix induced by the tensor swap.",
+      "dependencies": "Mathlib supplies positive semidefiniteness, Kronecker product and submatrix notation. Target.lean constructs the swap from the identity and Prod.swap.",
+      "hypotheses": "Lean stores real alpha and beta with fields for strict positivity of beta and the weak inequality beta less than or equal to alpha.",
+      "nonvacuity": "For an empty family, the sum evaluates to zero while the right-hand side acts by positive alpha plus beta on any nonzero tensor u tensor u.",
+      "quantifiers": "For each of the two designs, every member of the indexed finite family is positive semidefinite and the sum runs over every index of that same family.",
+      "scope_and_credit": "Graydon and Appleby are credited for conical designs in the introduction. The two-coefficient form is located in Siudzińska, Eq. (9), by the fixed archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular density operators are allowed. A rank-one orthogonal projector onto a unit product vector belongs to the domain.",
+      "clause": "density-state",
+      "conclusion": "Both pure and mixed density operators in this domain are inputs to the inequalities in the target.",
+      "definitions": "The subtype consists of complex matrices indexed by Fin d times Fin d with both nonnegativity in the matrix order and trace equal to one.",
+      "dependencies": "The subtype uses Mathlib’s CStarMatrix order and matrix trace. The ofMatrix equivalence supplies the same underlying matrix to both bounds.",
+      "hypotheses": "Matrix nonnegativity expresses positive semidefiniteness. Trace one is imposed exactly and the same state is used for both bounds.",
+      "nonvacuity": "The normalized identity on the bipartite space has trace one and is positive semidefinite in every allowed dimension.",
+      "quantifiers": "In each branch of the conclusion, the state variable ranges universally over bipartite density operators of the fixed local dimension d.",
+      "scope_and_credit": "The equal-dimensional bipartite state domain follows the comparison setting in Wang et al., Section IV, Theorem 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal i equals j uses the same effect on the two factors, while each off-diagonal uses the two labels in the written order.",
+      "clause": "correlation-matrix",
+      "conclusion": "The correlation matrix is square with both dimensions equal to the number of effects of its design. Its trace norm then gives the bound’s matrix term.",
+      "definitions": "The entry with row i and column j is the trace of rho times the Kronecker product of the i-th and j-th effects.",
+      "dependencies": "The definition uses Mathlib’s Kronecker product, ordinary matrix multiplication and trace, and feeds directly into ConicalConcurrence.bound.",
+      "hypotheses": "Each correlation matrix uses the same design on both local factors. The two designs under comparison can produce matrices of different sizes.",
+      "nonvacuity": "In the admissible setting correlation matrices are instantiated by the shared same-design index set and by actual density matrices such as the normalized identity.",
+      "quantifiers": "For a fixed design and state, the entry formula applies to every ordered pair of labels of the design used for the bound.",
+      "scope_and_credit": "Wang et al., Theorem 2, gives the same-design correlation matrix for symmetric measurements, and the fixed archive locates the conical-design counterpart in Siudzińska, Eq. (59).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive square root exists for singular Gram matrices and the trace norm of the zero matrix is zero.",
+      "clause": "trace-norm",
+      "conclusion": "The resulting real scalar is the trace norm appearing in the right-hand side of the concurrence bound.",
+      "definitions": "It is the sum of singular values, given by the trace of the positive square root of A adjoint times A.",
+      "dependencies": "The definition uses Mathlib’s conjugate transpose, continuous functional calculus square root, trace and real part.",
+      "hypotheses": "The Gram matrix is positive semidefinite for every input A. Its square root has real trace, expressed in Lean by taking RCLike.re.",
+      "nonvacuity": "A square identity matrix of positive size has trace norm equal to its size, exhibiting a finite nonzero value for this definition.",
+      "quantifiers": "The norm is defined for every complex square matrix indexed by the outcome set of a single design.",
+      "scope_and_credit": "Wang et al. write the trace norm as the subscript tr in Eqs. (18), (19) and (22). The manuscript writes it with subscript one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension two the dimension factor is one. The numerator can vanish, and the formula retains this value.",
+      "clause": "normalized-concurrence-bound",
+      "conclusion": "The expression matches the real-valued B in Lean, where multiplication by the dimension factor precedes division by the design coefficient beta.",
+      "definitions": "The dimension factor is the square root of 2 divided by d times d minus one. The norm is reduced by alpha plus beta and divided by beta.",
+      "dependencies": "The bound combines the dimension factor and the three preceding definitions. The cited Siudzińska bound uses S equal to beta and C_max equal to alpha plus beta.",
+      "hypotheses": "Dimension at least two makes the dimension denominator positive, and the design’s beta is strictly positive.",
+      "nonvacuity": "The coefficients of any admissible design and the trace norm of its finite correlation matrix give a defined real value for every allowed state.",
+      "quantifiers": "For any design with local dimension d and any given state, the displayed equation defines the corresponding value B independently for that design.",
+      "scope_and_credit": "Wang et al., Section IV, Eq. (18), gives the special symmetric-measurement bound. The fixed archive identifies the conical formula with Siudzińska’s Theorem 6, Eqs. (73)–(74).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero numerator gives zero, and the arithmetic formula preserves the sign of a negative numerator because both scaling factors are positive.",
+      "clause": "untruncated-value",
+      "conclusion": "The target compares these real numbers directly, with the value at a negative numerator given by the same arithmetic formula.",
+      "definitions": "An untruncated bound uses the algebraic right-hand side after the trace-norm offset, scaling and division.",
+      "dependencies": "The body of ConicalConcurrence.bound evaluates the norm, subtracts both design coefficients, and scales the result in the real numbers.",
+      "hypotheses": "The design coefficients and dimension obey the stated positivity hypotheses. The state is not required to give a positive right-hand side.",
+      "nonvacuity": "Every admissible design and state gives a value of the untruncated function independently of the sign of that value.",
+      "quantifiers": "Each evaluation of a design’s bound on any density state uses the same real-valued expression throughout both branches of the comparison.",
+      "scope_and_credit": "The scope is the right-hand side of the conical two-constant bound located in the fixed archive and of its symmetric-measurement analogue in Eq. (18).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source’s distinct-design phrasing is equivalent to including identical design data since equality of the two functions gives comparison by reflexivity.",
+      "clause": "uniform-comparison",
+      "conclusion": "Either the first bound is at least the second for every state, or the second is at least the first for every state. Both are allowed when the bounds coincide.",
+      "definitions": "The two resulting functions on the same density-state domain are compared in the pointwise weak order, with a single orientation for the pair.",
+      "dependencies": "The frozen proposition compares the two ConicalConcurrence.bound functions. The fixed TrureTuring declaration result proves exactly the positive direction through its claim.",
+      "hypotheses": "The only hypotheses are the common dimension bound, each conical-design structure and density of the state when evaluating a branch.",
+      "nonvacuity": "Allowing all density states in an entire branch gives meaningful uniformity on a nonempty domain, which contains the normalized identity for each allowed dimension.",
+      "quantifiers": "Dimension, both sizes and both designs are universally bound first. A disjunction follows, and each branch then universally quantifies the state.",
+      "scope_and_credit": "Wang, Zhou, Chen and Fei pose this conjecture after Theorem 2 and restate it in Section VI. The fixed later proof is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "37d1342a0fbe53258a2a876f8ad30bfb8554b6b263c948906dc37696635131bc",
+  "repository": "lean4human/L4H-20261210-071232-5509-WangZhouChenFeiConicalDesignConcurrenceComparability",
+  "reviewer_operation": "site-review-cM4sDPrAq1WB4mHZs0me6P4QbIWhxTZhx43maifzh7o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the common dimension, independently indexed finite designs, positivity and tensor identity, density-state domain, correlation entries, trace norm, untruncated normalized value and uniform disjunction. Theorem 2 supplies the comparison context and the fixed archive supplies the conical-bound formula locator. The p. 9 restatement confirms the same conjecture. The p. 8 and p. 9 follow-up questions ask for a tightest design, detection of all PPT entangled states, exactness for particular states and simultaneous saturation across designs.",
+  "source_digest": "1d4d0539685a1d489b659cd3ec70b290834b3003ab057ff2e0b5e3b286f8fa0c",
+  "target_id": "proposition"
+}
