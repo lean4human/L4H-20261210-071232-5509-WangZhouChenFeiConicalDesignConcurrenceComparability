@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071232-5509-WangZhouChenFeiConicalDesignConcurrenceComparability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 2$ be an integer and let $E=(E_i)_{i=1}^m$ and $G=(G_j)_{j=1}^n$ be finite conical 2-designs on $\\mathbb C^d$. Thus each $H\\in\\{E,G\\}$ consists of positive semidefinite operators satisfying\n$$\n\\sum_i H_i\\otimes H_i=\\alpha_H I+\\beta_H F,\\qquad \\alpha_H\\ge\\beta_H>0,\n$$\nwhere $I$ is the identity on $\\mathbb C^d\\otimes\\mathbb C^d$ and $F(u\\otimes v)=v\\otimes u$ is the swap. For a density operator $\\rho$ on $\\mathbb C^d\\otimes\\mathbb C^d$, define\n$$\n(P_H(\\rho))_{ij}=\\operatorname{tr}\\bigl(\\rho(H_i\\otimes H_j)\\bigr),\\qquad\nB_H(\\rho)=\\sqrt{\\frac{2}{d(d-1)}}\\,\\frac{\\lVert P_H(\\rho)\\rVert_1-\\alpha_H-\\beta_H}{\\beta_H}.\n$$\nAre these two bounds comparable? More precisely, for every such pair $E,G$, must either $B_E(\\rho)\\ge B_G(\\rho)$ hold for every density operator $\\rho$, or $B_G(\\rho)\\ge B_E(\\rho)$ hold for every density operator $\\rho$?",
+          "title": "Wang–Zhou–Chen–Fei conjecture on comparability of conical 2-design concurrence bounds",
+          "value": "A uniform comparison lets one choose a bound at least as strong as the other for every state by comparing the two designs alone."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 2$ 为整数，且 $E=(E_i)_{i=1}^m$ 与 $G=(G_j)_{j=1}^n$ 是 $\\mathbb C^d$ 上的有限锥形 2-设计。也就是说，每个 $H\\in\\{E,G\\}$ 都由半正定算子构成，并满足\n$$\n\\sum_i H_i\\otimes H_i=\\alpha_H I+\\beta_H F,\\qquad \\alpha_H\\ge\\beta_H>0,\n$$\n其中 $I$ 是 $\\mathbb C^d\\otimes\\mathbb C^d$ 上的恒等算子，$F(u\\otimes v)=v\\otimes u$ 是交换算子。对 $\\mathbb C^d\\otimes\\mathbb C^d$ 上的密度算子 $\\rho$，定义\n$$\n(P_H(\\rho))_{ij}=\\operatorname{tr}\\bigl(\\rho(H_i\\otimes H_j)\\bigr),\\qquad\nB_H(\\rho)=\\sqrt{\\frac{2}{d(d-1)}}\\,\\frac{\\lVert P_H(\\rho)\\rVert_1-\\alpha_H-\\beta_H}{\\beta_H}.\n$$\n这两个纠缠度（concurrence）下界是否可比？具体而言，对每对这样的 $E,G$，是否必有 $B_E(\\rho)\\ge B_G(\\rho)$ 对所有密度算子 $\\rho$ 成立，或 $B_G(\\rho)\\ge B_E(\\rho)$ 对所有密度算子 $\\rho$ 成立？",
+          "title": "Wang–Zhou–Chen–Fei 关于锥形 2-设计纠缠度下界可比性的猜想",
+          "value": "如果两条下界统一可比，只需比较两个设计，就能选出一条对所有状态都至少同样紧的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hao-Fan Wang",
+          "Wen Zhou",
+          "Lin Chen",
+          "Shao-Ming Fei"
+        ],
+        "locator": "Section IV, p. 8, unnumbered Conjecture after Theorem 2.",
+        "path": "README.md",
+        "prior_credit": "Wang, Zhou, Chen and Fei posed uniform comparability in Section IV, p. 8, after proving the comparison of an informationally complete (N,M)-POVM bound with realignment in Theorem 2. Siudzińska's Theorem 6 gives the bound for a conical 2-design. TrureTuring's fixed result proves comparability for every pair of finite conical 2-designs in the same dimension, with a single direction for all bipartite density operators.",
+        "revision": "2bf3a2a1804391fd2d74d629dd040f071f657c26",
+        "sha256": "1d4d0539685a1d489b659cd3ec70b290834b3003ab057ff2e0b5e3b286f8fa0c"
+      },
+      "state": "preparing",
+      "target_digest": "7746d12ad9d72bd0ecba22dd6baaa4ca68e548a35b65f35a95976ca8dd608044"
+    }
+  }
 }
